@@ -44,3 +44,54 @@ You are free to use any frameworks/NuGet packages that you see fit. You should p
 Feel free to use code comments to describe your changes. You are also welcome to update this readme with any important details for us to consider.
 
 Once you have completed the exercise either ensure your repository is available publicly or contact the hiring manager to set up a private share.
+
+# Implementation Notes
+## Architecture & Design
+
+The original RebateService implementation was refactored to better adhere to SOLID principles, with a particular focus on:
+
+- Single Responsibility – calculation logic was separated from orchestration logic
+
+- Open/Closed Principle – new incentive types can be added without modifying existing code
+
+- Dependency Inversion – services depend on abstractions rather than concrete implementations
+
+Each incentive type is implemented using the Strategy pattern via the IIncentiveCalculator interface.
+This allows new incentive types to be introduced by adding new strategy implementations with no changes required to the RebateService.
+
+## Testability
+
+Unit tests were added focusing on:
+
+- Isolated testing of each incentive calculation strategy
+
+- Behavioural testing of RebateService, including success and failure scenarios
+
+- Verification of interactions with dependencies using mocks (via Moq)
+
+All tests are written using xUnit and follow the Arrange / Act / Assert pattern for clarity and readability.
+
+## Runner Application
+
+The console Runner application demonstrates how the refactored RebateService can be wired together and executed using manual dependency injection.
+
+User input is accepted via console prompts, as suggested in the exercise instructions.
+
+Note:
+The data store implementations included in the exercise are intentionally simplified and do not represent a real persistence layer.
+As such, the Runner application is meant as a usage demonstration rather than a fully functional end-to-end executable scenario.
+Behavioural correctness and edge cases are validated through unit tests instead.
+
+## Extending the Solution
+
+To add a new incentive type:
+
+- Create a new implementation of IIncentiveCalculator
+
+- Implement validation logic in CanCalculate
+
+- Implement calculation logic in Calculate
+
+- Register the new calculator in the composition root (Runner or DI container)
+
+No changes to existing calculators or RebateService are required.
